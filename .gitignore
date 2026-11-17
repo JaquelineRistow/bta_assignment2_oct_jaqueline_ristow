@@ -1,0 +1,10 @@
+# build output and evidence from a test run
+target/
+screenshots/
+test-output/
+
+# editors and the operating system
+.idea/
+*.iml
+.vscode/
+.DS_Store

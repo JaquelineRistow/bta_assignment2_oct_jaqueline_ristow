@@ -1,0 +1,33 @@
+# Runs your tests on GitHub each time you push. Open the Actions tab to see the result.
+# Do not type the shop address in here: it comes from the repository variable SHOP_URL.
+name: Selenium tests
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the SHOP_URL variable
+        env:
+          SHOP_URL: ${{ vars.SHOP_URL }}
+        run: |
+          if [ -z "$SHOP_URL" ]; then
+            echo "::error::The repository variable SHOP_URL is not set. Settings > Secrets and variables > Actions > Variables > New repository variable."
+            exit 1
+          fi
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: mvn -B test -Dheadless=true -DbaseUrl=${{ vars.SHOP_URL }}
+      - name: Keep the test reports (open test-output/index.html for the TestNG report)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            test-output
+            target/surefire-reports
+            screenshots
+          if-no-files-found: ignore
