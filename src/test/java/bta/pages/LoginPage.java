@@ -13,7 +13,8 @@ public class LoginPage {
     private By usernameField = By.cssSelector("[data-test='username']");
     private By passwordField = By.cssSelector("[data-test='password']");
     private By loginButton = By.cssSelector("[data-test='login-button']");
-
+    private By usernameError = By.cssSelector("[data-testid='username-error']");
+    private By passwordError = By.cssSelector("[data-testid='password-error']");
 
 
     public LoginPage(WebDriver driver, WebDriverWait wait) {
@@ -38,4 +39,21 @@ public class LoginPage {
         enterPassword(password);
         clickLogin();
     }
+    public String getUsernameError() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(usernameError))
+                .getText();
+    }
+    public String getPasswordError() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(passwordError))
+                .getText();
+    }
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
+    public void openLogin() {
+        driver.findElement(By.cssSelector("[data-testid='nav-login']")).click();
+
+    }
+
+
 }
