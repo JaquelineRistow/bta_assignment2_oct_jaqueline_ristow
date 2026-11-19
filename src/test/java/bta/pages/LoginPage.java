@@ -15,6 +15,7 @@ public class LoginPage {
     private By loginButton = By.cssSelector("[data-test='login-button']");
     private By usernameError = By.cssSelector("[data-testid='username-error']");
     private By passwordError = By.cssSelector("[data-testid='password-error']");
+    private By loginError = By.cssSelector("[data-testid='login-error']");
 
 
     public LoginPage(WebDriver driver, WebDriverWait wait) {
@@ -52,7 +53,10 @@ public class LoginPage {
     }
     public void openLogin() {
         driver.findElement(By.cssSelector("[data-testid='nav-login']")).click();
-
+    }
+    public String getLoginError() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(loginError))
+                .getText();
     }
 
 
