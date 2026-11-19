@@ -12,17 +12,22 @@ Java 17, Maven, Chrome
 mvn test -Dheadless=true
 
 ## Tests
-TC1  noUsername   AC-01.3
-TC2  noPassword   AC-01.3
-<!-- one line per test, up to TC8 -->
+TC1  noUsername            AC-01.3
+TC2  noPassword            AC-01.3
+TC3  wrongPassword         AC-01.5
+TC4  lockedOutUser         AC-01.6
+TC5  successfulLogin       AC-01.1
+TC6  slow_Login
+TC7  addAndRemoveFromCart  AC-05.1, AC-06.3, AC-06.5
+TC8  checkout              AC-07.4, AC-07.5
 
 ## What is in this repository
 
 | File | What it is |
 |---|---|
-| `README.md` | This file. Change line 1 to your full name. Line 2 stays as it is. |
+| `README.md` | Project documentation. |
 | `pom.xml` | The Maven project: Selenium and TestNG. Keep it as it is. |
-| `src/test/java/bta/pages/` | Your page objects: `LoginPage`, `CatalogPage`, `CartPage`. |
+| `src/test/java/bta/pages/` | Your page objects: `LoginPage`, `CatalogPage`, `CartPage`, `CheckoutPage` and `OrderConfirmationPage`. |
 | `src/test/java/bta/tests/` | Your tests, TC1 to TC8. `BaseTest` goes in `src/test/java/bta/`. |
 | `.github/` | Runs your tests on GitHub each time you push. Do not edit it. |
 | `.gitignore` | Leaves out the `target` folder and your screenshots. |
