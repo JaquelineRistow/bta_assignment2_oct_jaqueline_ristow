@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.JavascriptExecutor;
 
 public class CartPage {
 
@@ -21,6 +22,10 @@ public class CartPage {
         this.wait = wait;
     }
     public void removeProduct() {
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});",
+                driver.findElement(removeButton)
+        );
         wait.until(ExpectedConditions.elementToBeClickable(removeButton))
                 .click();
     }
