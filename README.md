@@ -1,45 +1,63 @@
-Student name: Jaqueline Ristow
-Assignment: Assignment 2 Selenium
+**Author:** Jaqueline Ristow
 
-# Assignment 2
+# BTA Fresh Market – UI Test Automation with Selenium & Java
 
-Eight automated tests of BTA Fresh Market, written in Java with Selenium and TestNG, built with page objects and a `BaseTest`, and run by GitHub Actions on every push.
+This project focuses on UI test automation for the BTA Fresh Market application using Java, Selenium WebDriver, and TestNG. It includes eight automated test cases, follows the Page Object Model (POM) design pattern, and uses GitHub Actions for continuous test execution.
 
-## Set up
-Java 17, Maven, Chrome
+## Prerequisites
+- Java 17
+- Apache Maven
+- Google Chrome
 
-## How to run
+## Running the Tests
+Run the automated test suite in headless mode (without opening the browser window):
+
+```bash
 mvn test -Dheadless=true
+```
 
-## Tests
-TC1  noUsername            AC-01.3
-TC2  noPassword            AC-01.3
-TC3  wrongPassword         AC-01.5
-TC4  lockedOutUser         AC-01.6
-TC5  successfulLogin       AC-01.1
-TC6  slow_Login
-TC7  addAndRemoveFromCart  AC-05.1, AC-06.3, AC-06.5
-TC8  checkout              AC-07.4, AC-07.5
+## Automated Test Cases
 
-## What is in this repository
+| Test Case | Test Method | Acceptance Criteria |
+|---|---|---|
+| TC1 | noUsername | AC-01.3 |
+| TC2 | noPassword | AC-01.3 |
+| TC3 | wrongPassword | AC-01.5 |
+| TC4 | lockedOutUser | AC-01.6 |
+| TC5 | successfulLogin | AC-01.1 |
+| TC6 | slow_Login | — |
+| TC7 | addAndRemoveFromCart | AC-05.1, AC-06.3, AC-06.5 |
+| TC8 | checkoutShowsOrderConfirmation | AC-07.4, AC-07.5 |
 
-| File | What it is |
+## Project Structure
+
+| Directory / File | Description |
 |---|---|
-| `README.md` | Project documentation. |
-| `pom.xml` | The Maven project: Selenium and TestNG. Keep it as it is. |
-| `src/test/java/bta/pages/` | Your page objects: `LoginPage`, `CatalogPage`, `CartPage`, `CheckoutPage` and `OrderConfirmationPage`. |
-| `src/test/java/bta/tests/` | Your tests, TC1 to TC8. `BaseTest` goes in `src/test/java/bta/`. |
-| `.github/` | Runs your tests on GitHub each time you push. Do not edit it. |
-| `.gitignore` | Leaves out the `target` folder and your screenshots. |
+| `pom.xml` | Maven configuration file, including Selenium WebDriver and TestNG dependencies. |
+| `src/test/java/bta/pages/` | Page Object classes: `LoginPage`, `CatalogPage`, `CartPage`, `CheckoutPage`, and `OrderConfirmationPage`. |
+| `src/test/java/bta/tests/` | Automated test classes covering TC1 to TC8. |
+| `src/test/java/bta/BaseTest.java` | Base test class responsible for WebDriver setup and teardown. |
+| `.github/` | GitHub Actions workflow for automated test execution. |
+| `.gitignore` | Excludes generated files, including the `target` folder and screenshots. |
 
-## How the check works
+## Tools & Technologies
 
-Every push starts a run in the **Actions** tab. It runs `mvn test -Dheadless=true -DbaseUrl=<SHOP_URL>` and keeps the test reports.
-**Green** means every test passed. **Red**: open the run and read which test failed.
-The run also keeps the **TestNG report**: open the run, download the **test-reports** file at the bottom of its page, unzip it and open `test-output/index.html`.
-On your own computer, `mvn test` writes the same report to the `test-output` folder.
+- Java 17
+- Selenium WebDriver
+- TestNG
+- Apache Maven
+- GitHub Actions
+- Page Object Model (POM)
+- UI Test Automation
 
-Before the first run, set the repository variable: Settings → Secrets and variables → Actions → **Variables** → New repository variable.
-Name it **`SHOP_URL`** and give it the address of the online student site, with no slash at the end.
+## Continuous Integration (CI)
 
-Name this repository `bta_assignment2_oct_` followed by your name in lower case with underscores, and add `AndreAcademy` as a collaborator.
+The GitHub Actions workflow automatically executes the test suite whenever changes are pushed to the repository.
+
+The workflow runs the Maven command in headless mode and uses the `SHOP_URL` repository variable to access the BTA Fresh Market application.
+
+A successful run indicates that all automated tests passed. If a test fails, the GitHub Actions logs provide details to help identify the issue.
+
+The workflow also generates a TestNG report, which can be downloaded from the GitHub Actions run artifacts.
+
+When running the tests locally, Maven generates the test reports in the `test-output` folder.
