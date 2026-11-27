@@ -24,7 +24,7 @@ public class CartPage {
     public void removeProduct() {
         ((JavascriptExecutor) driver).executeScript(
                 "arguments[0].scrollIntoView({block: 'center'});",
-                driver.findElement(removeButton)
+                wait.until(ExpectedConditions.visibilityOfElementLocated(removeButton))
         );
         wait.until(ExpectedConditions.elementToBeClickable(removeButton))
                 .click();

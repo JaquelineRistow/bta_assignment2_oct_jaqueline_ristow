@@ -58,6 +58,4 @@ public class LoginPage {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(loginError))
                 .getText();
     }
-
-
 }

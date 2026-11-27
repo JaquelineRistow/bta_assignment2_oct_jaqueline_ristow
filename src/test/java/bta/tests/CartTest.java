@@ -13,11 +13,9 @@ public class CartTest extends BaseTest {
     public void TC7_addAndRemoveFromCart() {
         LoginPage loginPage = new LoginPage(driver, wait);
         loginPage.openLogin();
-        loginPage.enterUsername("standard_user");
-        loginPage.enterPassword("letmein123");
-        loginPage.clickLogin();
+        loginPage.login("standard_user", "letmein123");
         CatalogPage catalogPage = new CatalogPage(driver, wait);
-        catalogPage.addToCart();
+        catalogPage.addToCart("avocado");
         catalogPage.openCart();
         CartPage cartPage = new CartPage(driver, wait);
 

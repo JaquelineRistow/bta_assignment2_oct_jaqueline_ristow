@@ -12,7 +12,6 @@ public class CatalogPage {
 
     private By productName = By.cssSelector("[data-testid='product-name']");
     private By productPrice = By.cssSelector("[data-testid='product-price']");
-    private By addToCartButton = By.cssSelector("[data-test='add-to-cart-avocado']");
     private By cartIcon = By.cssSelector("[data-testid='nav-cart']");
 
     public CatalogPage(WebDriver driver, WebDriverWait wait) {
@@ -24,7 +23,8 @@ public class CatalogPage {
         wait.until(ExpectedConditions.elementToBeClickable(cartIcon))
                 .click();
     }
-    public void addToCart() {
+    public void addToCart(String productName) {
+        By addToCartButton = By.cssSelector("[data-test='add-to-cart-"+ productName + "']");
         wait.until(ExpectedConditions.elementToBeClickable(addToCartButton))
                 .click();
     }

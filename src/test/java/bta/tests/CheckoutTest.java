@@ -8,14 +8,12 @@ import org.testng.annotations.Test;
 public class CheckoutTest extends BaseTest {
 
     @Test
-    public void TC8_checkout(){
+    public void TC8_checkoutShowsOrderConfirmation(){
         LoginPage loginPage = new LoginPage(driver, wait);
         loginPage.openLogin();
-        loginPage.enterUsername("standard_user");
-        loginPage.enterPassword("letmein123");
-        loginPage.clickLogin();
+        loginPage.login("standard_user", "letmein123");
         CatalogPage catalogPage = new CatalogPage(driver, wait);
-        catalogPage.addToCart();
+        catalogPage.addToCart("avocado");
         catalogPage.openCart();
         CartPage cartPage = new CartPage(driver, wait);
         cartPage.proceedToCheckout();
@@ -29,16 +27,6 @@ public class CheckoutTest extends BaseTest {
         Assert.assertTrue(confirmationMessage.contains("Thank you for your order!"));
         String orderTotal = confirmationPage.getOrderTotal();
         Assert.assertEquals(orderTotal, "Total: $1.99");
-
-
-
-
-
-
-
-
-
-
     }
 
 }
